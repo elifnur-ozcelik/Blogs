@@ -48,8 +48,7 @@ namespace Blogs.APP.Features.Authentication
 
             userEntity.RefreshToken = _jwtAuthService.GetRefreshToken();
             userEntity.RefreshTokenExpiration = DateTime.Now.AddDays(7);
-            userEntity.IsOnline = true;
-            
+          
             await DbUpdateAsync(userEntity, cancellationToken);
 
             

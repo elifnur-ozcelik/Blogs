@@ -19,16 +19,6 @@ namespace Blogs.APP.Domain
         [StringLength(50)]
         public string LastName { get; set; }
 
-        public Genders Gender { get; set; }
-
-        public DateTime? BirthDate { get; set; }
-
-        public DateTime RegistrationDate { get; set; }
-
-        public double Score { get; set; }
-
-        public bool IsOnline { get; set; }
-
         public int StatusId { get; set; }
 
         public Status Status { get; set; }

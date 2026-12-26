@@ -137,18 +137,9 @@ namespace Blogs.APP.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<DateTime?>("BirthDate")
-                        .HasColumnType("TEXT");
-
                     b.Property<string>("FirstName")
                         .HasMaxLength(50)
                         .HasColumnType("TEXT");
-
-                    b.Property<int>("Gender")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<bool>("IsOnline")
-                        .HasColumnType("INTEGER");
 
                     b.Property<string>("LastName")
                         .HasMaxLength(50)
@@ -164,12 +155,6 @@ namespace Blogs.APP.Migrations
 
                     b.Property<DateTime?>("RefreshTokenExpiration")
                         .HasColumnType("TEXT");
-
-                    b.Property<DateTime>("RegistrationDate")
-                        .HasColumnType("TEXT");
-
-                    b.Property<double>("Score")
-                        .HasColumnType("REAL");
 
                     b.Property<int>("StatusId")
                         .HasColumnType("INTEGER");
