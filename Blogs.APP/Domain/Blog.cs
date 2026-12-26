@@ -38,8 +38,4 @@ public class Blog : Record
             TagId = tagIdValue
         }).ToList();
     }
-    
-    public string RefreshToken { get; set; }
-    
-    public DateTime? RefreshTokenExpiration { get; set; }
 }

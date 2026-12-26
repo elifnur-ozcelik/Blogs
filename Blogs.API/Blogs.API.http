@@ -1,6 +1,6 @@
 @Blogs.API_HostAddress = http://localhost:5137
 
-GET {{Blogs.API_HostAddress}}/weatherforecast/
+GET {{Blogs.API_HostAddress}}/api/blogs/
 Accept: application/json
 
 ###

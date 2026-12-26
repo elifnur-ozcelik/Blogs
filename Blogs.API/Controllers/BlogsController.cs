@@ -1,4 +1,5 @@
 ﻿#nullable disable
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MediatR;
@@ -8,6 +9,7 @@ using Blogs.APP.Features.Blogs;
 //Generated from Custom Microservices Template.
 namespace Blogs.API.Controllers
 {
+    [Authorize]
     [Route("api/[controller]")]
     [ApiController]
     public class BlogsController : ControllerBase
@@ -24,6 +26,7 @@ namespace Blogs.API.Controllers
 
         // GET: api/Blogs
         [HttpGet]
+        [AllowAnonymous]
         public async Task<IActionResult> Get()
         {
             try
@@ -49,6 +52,7 @@ namespace Blogs.API.Controllers
 
         // GET: api/Blogs/5
         [HttpGet("{id}")]
+        [AllowAnonymous]
         public async Task<IActionResult> Get(int id)
         {
             try
@@ -78,6 +82,10 @@ namespace Blogs.API.Controllers
         {
             try
             {
+                // Get the writer of the blog from the authenticated user's token
+                request.UserId = Convert.ToInt32(User.Claims.Single(claim => claim.Type == "Id").Value);
+                request.UserName = User.Identity.Name;
+
                 // Check if the request model is valid through data annotations
                 if (ModelState.IsValid)
                 {
@@ -110,6 +118,18 @@ namespace Blogs.API.Controllers
         {
             try
             {
+                // Check if the user is in Admin role or trying to make the operation on his/her own blog
+                var query = await _mediator.Send(new BlogQueryRequest());
+                var blog = await query.SingleOrDefaultAsync(b => b.Id == request.Id);
+                if (blog is null)
+                    return BadRequest(new CommandResponse(false, "Blog not found!"));
+                if (!IsOwnBlog(blog.UserId) && !User.IsInRole("Admin"))
+                    return BadRequest("You are not authorized for this operation!");
+
+                // Keep the original writer of the blog
+                request.UserId = blog.UserId;
+                request.UserName = blog.UserName;
+
                 // Check if the request model is valid through data annotations
                 if (ModelState.IsValid)
                 {
@@ -142,6 +162,14 @@ namespace Blogs.API.Controllers
         {
             try
             {
+                // Check if the user is in Admin role or trying to make the operation on his/her own blog
+                var query = await _mediator.Send(new BlogQueryRequest());
+                var blog = await query.SingleOrDefaultAsync(b => b.Id == id);
+                if (blog is null)
+                    return BadRequest(new CommandResponse(false, "Blog not found!"));
+                if (!IsOwnBlog(blog.UserId) && !User.IsInRole("Admin"))
+                    return BadRequest("You are not authorized for this operation!");
+
                 // Send the delete request
                 var response = await _mediator.Send(new BlogRemoveRequest() { Id = id });
                 // If delete is successful, return 200 OK with success command response
@@ -162,6 +190,13 @@ namespace Blogs.API.Controllers
                 // Return 500 Internal Server Error with an error command response with message
                 return StatusCode(StatusCodes.Status500InternalServerError, new CommandResponse(false, "An exception occured during BlogsDelete.")); 
             }
+        }
+
+        // For regular users can only make operations on their own blogs
+        bool IsOwnBlog(int? userId)
+        {
+            return userId.ToString() == (User.Claims.SingleOrDefault(
+                claim => claim.Type == "Id")?.Value ?? string.Empty);
         }
 	}
 }

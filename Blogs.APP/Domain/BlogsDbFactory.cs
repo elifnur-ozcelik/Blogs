@@ -24,10 +24,45 @@ public class BlogsDbFactory : IDesignTimeDbContextFactory<BlogsDb>
         db.Blogs.RemoveRange(Blogs);
         var Tags = db.Tags.ToList();
         db.Tags.RemoveRange(Tags);
+        var userRoles = db.UserRoles.ToList();
+        db.UserRoles.RemoveRange(userRoles);
+        var roles = db.Roles.ToList();
+        db.Roles.RemoveRange(roles);
+        var users = db.Users.ToList();
+        db.Users.RemoveRange(users);
 
         db.Database.ExecuteSqlRaw("UPDATE SQLITE_SEQUENCE " + "SET SEQ=0 WHERE NAME='BlogTags'");
         db.Database.ExecuteSqlRaw("UPDATE SQLITE_SEQUENCE " + "SET SEQ=0 WHERE NAME='Blogs'");
         db.Database.ExecuteSqlRaw("UPDATE SQLITE_SEQUENCE " + "SET SEQ=0 WHERE NAME='Tags'");
+        db.Database.ExecuteSqlRaw("UPDATE SQLITE_SEQUENCE " + "SET SEQ=0 WHERE NAME='UserRoles'");
+        db.Database.ExecuteSqlRaw("UPDATE SQLITE_SEQUENCE " + "SET SEQ=0 WHERE NAME='Roles'");
+        db.Database.ExecuteSqlRaw("UPDATE SQLITE_SEQUENCE " + "SET SEQ=0 WHERE NAME='Users'");
 
+        db.Roles.Add(new Role { Name = "Admin" });
+        db.Roles.Add(new Role { Name = "User" });
+        db.SaveChanges();
+
+        db.Users.Add(new User
+        {
+            UserName = "admin",
+            Password = "admin",
+            RegistrationDate = DateTime.Now,
+            UserRoles = new List<UserRole>
+            {
+                new UserRole { RoleId = db.Roles.Single(r => r.Name == "Admin").Id }
+            }
+        });
+        db.Users.Add(new User
+        {
+            UserName = "user",
+            Password = "user",
+            RegistrationDate = DateTime.Now,
+            UserRoles = new List<UserRole>
+            {
+                new UserRole { RoleId = db.Roles.Single(r => r.Name == "User").Id }
+            }
+        });
+        db.Tags.Add(new Tag { Name = "Programming" });
+        db.SaveChanges();
     }
 }

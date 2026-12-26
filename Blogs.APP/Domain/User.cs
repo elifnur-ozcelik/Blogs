@@ -19,9 +19,7 @@ namespace Blogs.APP.Domain
         [StringLength(50)]
         public string LastName { get; set; }
 
-        public int StatusId { get; set; }
-
-        public Status Status { get; set; }
+        public DateTime RegistrationDate { get; set; }
 
         public List<UserRole> UserRoles { get; set; } = new();
 

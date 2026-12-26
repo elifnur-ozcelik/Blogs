@@ -1,4 +1,5 @@
 ﻿#nullable disable
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MediatR;
@@ -8,6 +9,7 @@ using Blogs.APP.Features.Tags;
 //Generated from Custom Microservices Template.
 namespace Blogs.API.Controllers
 {
+    [Authorize]
     [Route("api/[controller]")]
     [ApiController]
     public class TagsController : ControllerBase
@@ -24,6 +26,7 @@ namespace Blogs.API.Controllers
 
         // GET: api/Tags
         [HttpGet]
+        [AllowAnonymous]
         public async Task<IActionResult> Get()
         {
             try
@@ -74,6 +77,7 @@ namespace Blogs.API.Controllers
 
 		// POST: api/Tags
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Post(TagAddRequest request)
         {
             try
@@ -106,6 +110,7 @@ namespace Blogs.API.Controllers
 
         // PUT: api/Tags
         [HttpPut]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Put(TagUpdateRequest request)
         {
             try
@@ -138,6 +143,7 @@ namespace Blogs.API.Controllers
 
         // DELETE: api/Tags/5
         [HttpDelete("{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int id)
         {
             try

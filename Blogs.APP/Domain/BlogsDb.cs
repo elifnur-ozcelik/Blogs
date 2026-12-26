@@ -12,7 +12,6 @@ namespace Blogs.APP.Domain
         public DbSet<User> Users { get; set; }
         public DbSet<Role> Roles { get; set; }
         public DbSet<UserRole> UserRoles { get; set; }
-        public DbSet<Status> Statuses { get; set; }
 
         public BlogsDb(DbContextOptions options) : base(options)
         {

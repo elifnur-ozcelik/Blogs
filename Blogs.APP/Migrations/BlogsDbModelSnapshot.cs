@@ -37,12 +37,6 @@ namespace Blogs.APP.Migrations
                     b.Property<decimal?>("Rating")
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("RefreshToken")
-                        .HasColumnType("TEXT");
-
-                    b.Property<DateTime?>("RefreshTokenExpiration")
-                        .HasColumnType("TEXT");
-
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasMaxLength(150)
@@ -99,22 +93,6 @@ namespace Blogs.APP.Migrations
                     b.ToTable("Roles");
                 });
 
-            modelBuilder.Entity("Blogs.APP.Domain.Status", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
-
-                    b.Property<string>("Title")
-                        .IsRequired()
-                        .HasMaxLength(5)
-                        .HasColumnType("TEXT");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Statuses");
-                });
-
             modelBuilder.Entity("Blogs.APP.Domain.Tag", b =>
                 {
                     b.Property<int>("Id")
@@ -156,8 +134,8 @@ namespace Blogs.APP.Migrations
                     b.Property<DateTime?>("RefreshTokenExpiration")
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("StatusId")
-                        .HasColumnType("INTEGER");
+                    b.Property<DateTime>("RegistrationDate")
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("UserName")
                         .IsRequired()
@@ -165,8 +143,6 @@ namespace Blogs.APP.Migrations
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("StatusId");
 
                     b.ToTable("Users");
                 });
@@ -211,17 +187,6 @@ namespace Blogs.APP.Migrations
                     b.Navigation("Tag");
                 });
 
-            modelBuilder.Entity("Blogs.APP.Domain.User", b =>
-                {
-                    b.HasOne("Blogs.APP.Domain.Status", "Status")
-                        .WithMany("Users")
-                        .HasForeignKey("StatusId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Status");
-                });
-
             modelBuilder.Entity("Blogs.APP.Domain.UserRole", b =>
                 {
                     b.HasOne("Blogs.APP.Domain.Role", "Role")
@@ -249,11 +214,6 @@ namespace Blogs.APP.Migrations
             modelBuilder.Entity("Blogs.APP.Domain.Role", b =>
                 {
                     b.Navigation("UserRoles");
-                });
-
-            modelBuilder.Entity("Blogs.APP.Domain.Status", b =>
-                {
-                    b.Navigation("Users");
                 });
 
             modelBuilder.Entity("Blogs.APP.Domain.Tag", b =>

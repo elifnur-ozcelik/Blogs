@@ -40,7 +40,7 @@ namespace Blogs.APP.Features.Authentication
         {
             var userEntity = await DbSingleAsync(
                 u => u.UserName == request.UserName &&
-                u.Password == request.Password && u.StatusId == 1,
+                u.Password == request.Password,
                 cancellationToken);
            
             if (userEntity is null)

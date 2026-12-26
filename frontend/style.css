@@ -1,0 +1,298 @@
+body {
+    margin: 0;
+    background: white;
+    color: #333;
+    font-family: "Lucida Grande", Tahoma, Verdana, Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+a {
+    color: #3b5998;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* blue bar */
+
+header {
+    background: #3b5998;
+    border-bottom: 1px solid #133783;
+}
+
+.bar, .columns, footer {
+    box-sizing: border-box;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 10px;
+}
+
+.bar {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-height: 42px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 24px;
+    letter-spacing: -1px;
+}
+
+header a {
+    color: white;
+}
+
+h1 a:hover {
+    text-decoration: none;
+}
+
+#search {
+    flex: 1;
+}
+
+#search input {
+    width: 100%;
+    max-width: 340px;
+    border-color: #20375f;
+}
+
+#topLinks a {
+    margin-left: 14px;
+    font-weight: bold;
+}
+
+/* columns */
+
+.columns {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding-top: 15px;
+}
+
+#left {
+    width: 170px;
+}
+
+#page {
+    flex: 1;
+    min-width: 0;
+    min-height: 400px;
+}
+
+#right {
+    width: 190px;
+}
+
+.me {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.menu a {
+    display: block;
+    padding: 4px 8px;
+    color: #333;
+}
+
+.menu a:hover {
+    background: #eff2f7;
+    text-decoration: none;
+}
+
+.menu a.selected {
+    background: #d8dfea;
+    font-weight: bold;
+}
+
+#right h3 {
+    margin: 0 0 6px;
+    padding: 4px 6px;
+    background: #f2f2f2;
+    border-top: 1px solid #ccc;
+    font-size: 12px;
+}
+
+#right a {
+    display: block;
+    padding: 2px 6px;
+    overflow-wrap: anywhere;
+}
+
+/* news feed */
+
+h2 {
+    margin: 0 0 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #ccc;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+.mind {
+    display: block;
+    margin-bottom: 10px;
+    padding: 7px;
+    border: 1px solid #b4bbcd;
+    color: #777;
+    font-size: 13px;
+}
+
+.mind:hover {
+    text-decoration: none;
+}
+
+.blog {
+    display: flex;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #e9e9e9;
+}
+
+.blog > div {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.picture {
+    width: 50px;
+    height: 50px;
+}
+
+.author {
+    font-weight: bold;
+}
+
+.title {
+    display: block;
+    margin-top: 5px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.content {
+    margin: 3px 0 7px;
+    font-size: 13px;
+    white-space: pre-wrap;
+}
+
+.info {
+    color: #737373;
+    font-size: 11px;
+}
+
+.info a {
+    color: #627aad;
+}
+
+/* forms */
+
+.box {
+    padding: 15px;
+    background: #edeff4;
+    border: 1px solid #d8dfea;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+    color: #555;
+    font-weight: bold;
+}
+
+input, textarea, select, button {
+    font: inherit;
+}
+
+input[type=text], input[type=password], textarea {
+    box-sizing: border-box;
+    padding: 4px;
+    border: 1px solid #bdc7d8;
+    background: white;
+    color: #333;
+    font-weight: normal;
+}
+
+.box label > input:not([type=checkbox]), textarea {
+    display: block;
+    width: 100%;
+    margin-top: 3px;
+}
+
+label.check {
+    display: inline-block;
+    margin: 0 12px 10px 0;
+    font-weight: normal;
+}
+
+button {
+    padding: 4px 10px;
+    border: 1px solid #29447e;
+    background: #5b74a8;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:active {
+    background: #4f6aa3;
+}
+
+button.grey {
+    border-color: #999;
+    background: #eee;
+    color: #333;
+}
+
+.tag-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.tag-row input {
+    flex: 1;
+    min-width: 0;
+}
+
+.error {
+    margin: 10px 0;
+    padding: 10px;
+    border: 1px solid #dd3c10;
+    background: #ffebe8;
+}
+
+footer {
+    margin-top: 25px;
+    padding-top: 8px;
+    padding-bottom: 20px;
+    color: #737373;
+    font-size: 11px;
+}
+
+/* phones */
+
+@media (max-width: 700px) {
+    .columns {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #left, #right {
+        width: auto;
+    }
+
+    #page {
+        flex: none;
+        min-height: 0;
+    }
+}

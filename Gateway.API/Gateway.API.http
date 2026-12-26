@@ -1,0 +1,6 @@
+@Gateway.API_HostAddress = http://localhost:5147
+
+GET {{Gateway.API_HostAddress}}/api/blogs/
+Accept: application/json
+
+###

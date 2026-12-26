@@ -19,14 +19,14 @@ public abstract class DbService<TEntity> : Service, IDisposable
 
     protected async Task<TEntity> DbSingleAsync(int id, CancellationToken cancellationToken = default)
     {
-        return await DbQuery().AsNoTracking().SingleOrDefaultAsync(
+        return await DbQuery().AsTracking().SingleOrDefaultAsync(
             entity => entity.Id == id, cancellationToken);
     }
     
     protected async Task<TEntity> DbSingleAsync(
         Expression<Func<TEntity, bool>> predicate,
         CancellationToken cancellationToken = default)
-        => await DbQuery().AsNoTracking().SingleOrDefaultAsync(predicate, cancellationToken);
+        => await DbQuery().AsTracking().SingleOrDefaultAsync(predicate, cancellationToken);
     
     protected virtual async Task<int> DbSaveAsync(
         CancellationToken cancellationToken = default) =>

@@ -4,6 +4,7 @@ using CORE.Services;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 using Blogs.APP.Domain;
 
 
@@ -17,13 +18,15 @@ namespace Blogs.APP.Features.Blogs
         [Required, StringLength(2500)]
         public string Content { get; set; }
 
-        [Required, StringLength(30, MinimumLength = 3)]
+        // Assigned from the existing blog in the controller
+        [JsonIgnore]
         public string UserName { get; set; }
 
         [Required, Range(0, 5)]
         public decimal? Rating { get; set; }
 
-        [Required]
+        // Assigned from the existing blog in the controller
+        [JsonIgnore]
         public int? UserId { get; set; }
 
         [Required]
@@ -48,8 +51,9 @@ namespace Blogs.APP.Features.Blogs
             CancellationToken cancellationToken)
         {
             if (await DbQuery().AnyAsync(b => b.Id != request.Id &&
-                b.UserName == request.UserName.Trim(), cancellationToken))
-                return Error("Blog with the same user name exists!");
+                b.UserId == request.UserId &&
+                b.Title == request.Title.Trim(), cancellationToken))
+                return Error("User already has a blog with the same title!");
 
             var blogEntity = await DbSingleAsync(request.Id, cancellationToken);
             if (blogEntity is null)
